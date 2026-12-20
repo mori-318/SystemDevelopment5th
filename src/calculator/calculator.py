@@ -15,7 +15,7 @@ class Calculator:
     MIN_VALUE = -1000000
 
     def _validate(self, *values):
-        """Raise InvalidInputException if any value is outside the valid range."""
+        """いずれかの値が有効範囲外なら InvalidInputException を送出する。"""
         for value in values:
             if value < self.MIN_VALUE or value > self.MAX_VALUE:
                 raise InvalidInputException(

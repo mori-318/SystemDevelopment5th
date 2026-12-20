@@ -109,13 +109,13 @@ class TestAddition:
 
 
 def assert_out_of_range(operation, a, b):
-    """Assert that the operation rejects the inputs with a range error."""
+    """演算が範囲外の入力を InvalidInputException で拒否することを確かめる。"""
     with pytest.raises(InvalidInputException, match="outside the valid range"):
         operation(a, b)
 
 
 class TestAdditionRange:
-    """Range validation tests for the add method."""
+    """add の入力範囲チェックのテスト。"""
 
     @pytest.mark.parametrize("a, b, expected", [
         (1000000, 0, 1000000),
@@ -124,7 +124,7 @@ class TestAdditionRange:
         (0, -1000000, -1000000),
     ])
     def test_add_accepts_boundary_values(self, a, b, expected):
-        """Values exactly on the boundary are valid."""
+        """境界ちょうどの値は有効である。"""
         # Arrange
         calc = Calculator()
 
@@ -138,7 +138,7 @@ class TestAdditionRange:
         (1000001, 0), (0, 1000001), (-1000001, 0), (0, -1000001),
     ])
     def test_add_rejects_out_of_range(self, a, b):
-        """Values just outside the boundary raise InvalidInputException."""
+        """境界のすぐ外の値は InvalidInputException になる。"""
         # Arrange
         calc = Calculator()
 
@@ -159,7 +159,7 @@ class TestSubtraction:
         (0, 5, -5),
     ])
     def test_subtract_numbers(self, a, b, expected):
-        """Test subtracting numbers of various signs."""
+        """さまざまな符号の数の引き算。"""
         # Arrange
         calc = Calculator()
 
@@ -170,7 +170,7 @@ class TestSubtraction:
         assert result == expected
 
     def test_subtract_floats(self):
-        """Test subtracting floating point numbers."""
+        """小数の引き算。"""
         # Arrange
         calc = Calculator()
 
@@ -187,7 +187,7 @@ class TestSubtraction:
         (0, -1000000, 1000000),
     ])
     def test_subtract_accepts_boundary_values(self, a, b, expected):
-        """Values exactly on the boundary are valid."""
+        """境界ちょうどの値は有効である。"""
         # Arrange
         calc = Calculator()
 
@@ -201,7 +201,7 @@ class TestSubtraction:
         (1000001, 0), (0, 1000001), (-1000001, 0), (0, -1000001),
     ])
     def test_subtract_rejects_out_of_range(self, a, b):
-        """Values just outside the boundary raise InvalidInputException."""
+        """境界のすぐ外の値は InvalidInputException になる。"""
         # Arrange
         calc = Calculator()
 
@@ -222,7 +222,7 @@ class TestMultiplication:
         (7, 1, 7),
     ])
     def test_multiply_numbers(self, a, b, expected):
-        """Test multiplying numbers of various signs."""
+        """さまざまな符号の数の掛け算。"""
         # Arrange
         calc = Calculator()
 
@@ -233,7 +233,7 @@ class TestMultiplication:
         assert result == expected
 
     def test_multiply_floats(self):
-        """Test multiplying floating point numbers."""
+        """小数の掛け算。"""
         # Arrange
         calc = Calculator()
 
@@ -250,7 +250,7 @@ class TestMultiplication:
         (1, -1000000, -1000000),
     ])
     def test_multiply_accepts_boundary_values(self, a, b, expected):
-        """Values exactly on the boundary are valid."""
+        """境界ちょうどの値は有効である。"""
         # Arrange
         calc = Calculator()
 
@@ -264,7 +264,7 @@ class TestMultiplication:
         (1000001, 1), (1, 1000001), (-1000001, 1), (1, -1000001),
     ])
     def test_multiply_rejects_out_of_range(self, a, b):
-        """Values just outside the boundary raise InvalidInputException."""
+        """境界のすぐ外の値は InvalidInputException になる。"""
         # Arrange
         calc = Calculator()
 
@@ -285,7 +285,7 @@ class TestDivision:
         (1, 4, 0.25),
     ])
     def test_divide_numbers(self, a, b, expected):
-        """Test dividing numbers of various signs."""
+        """さまざまな符号の数の割り算。"""
         # Arrange
         calc = Calculator()
 
@@ -296,7 +296,7 @@ class TestDivision:
         assert result == expected
 
     def test_divide_by_zero_raises_value_error(self):
-        """Dividing by zero raises ValueError with a clear message."""
+        """0 で割ると ValueError になり、メッセージも正しい。"""
         # Arrange
         calc = Calculator()
 
@@ -311,7 +311,7 @@ class TestDivision:
         (1, -1000000, -0.000001),
     ])
     def test_divide_accepts_boundary_values(self, a, b, expected):
-        """Values exactly on the boundary are valid."""
+        """境界ちょうどの値は有効である。"""
         # Arrange
         calc = Calculator()
 
@@ -325,7 +325,7 @@ class TestDivision:
         (1000001, 1), (1, 1000001), (-1000001, 1), (1, -1000001),
     ])
     def test_divide_rejects_out_of_range(self, a, b):
-        """Values just outside the boundary raise InvalidInputException."""
+        """境界のすぐ外の値は InvalidInputException になる。"""
         # Arrange
         calc = Calculator()
 
@@ -333,7 +333,7 @@ class TestDivision:
         assert_out_of_range(calc.divide, a, b)
 
     def test_divide_checks_range_before_zero(self):
-        """An out-of-range numerator is reported even when b is zero."""
+        """b が 0 でも、範囲外の a は範囲エラーとして報告される。"""
         # Arrange
         calc = Calculator()
 
@@ -342,16 +342,16 @@ class TestDivision:
 
 
 class TestRangeConstants:
-    """Tests for the range constants and the error message."""
+    """有効範囲の定数とエラーメッセージのテスト。"""
 
     def test_constants(self):
-        """The valid range is [-1,000,000, 1,000,000]."""
+        """有効範囲は [-1,000,000, 1,000,000] である。"""
         # Arrange / Act / Assert
         assert Calculator.MAX_VALUE == 1000000
         assert Calculator.MIN_VALUE == -1000000
 
     def test_error_message_contains_value_and_range(self):
-        """The message reports the offending value and the valid range."""
+        """メッセージに範囲外の値と有効範囲が含まれる。"""
         # Arrange
         calc = Calculator()
         expected = "Input 1000001 is outside the valid range [-1000000, 1000000]"
